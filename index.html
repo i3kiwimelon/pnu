@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고2 영어: History in English</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 3D Flip Card를 위한 커스텀 CSS */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        
+        /* 부드러운 스크롤 */
+        html { scroll-behavior: smooth; }
+        
+        /* 배경 패턴 */
+        .bg-pattern {
+            background-color: #f8fafc;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-pattern text-slate-800 font-sans antialiased">
+
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-brand-600 rounded-xl flex items-center justify-center text-white font-poppins font-bold text-xl shadow-lg">
+                        E
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-slate-800" id="nav-title">고2 영어 X 세계사</span>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-slate-600 hover:text-brand-600 font-semibold transition-colors">Home</a>
+                    <a href="#curriculum" class="text-slate-600 hover:text-brand-600 font-semibold transition-colors">Curriculum</a>
+                    <a href="#word-of-day" class="text-slate-600 hover:text-brand-600 font-semibold transition-colors">Today's Word</a>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-slate-600 hover:text-brand-600 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 text-brand-600 font-semibold text-sm mb-6 border border-brand-100 shadow-sm">
+                <i class="fas fa-graduation-cap"></i>
+                <span>2026학년도 2학년 영어 심화과정</span>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 font-poppins text-slate-900">
+                History in <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-indigo-600">English</span>
+            </h1>
+            
+            <div class="h-16 md:h-20 mb-8">
+                <p class="text-xl md:text-2xl text-slate-600 font-medium" id="typing-text"></p>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#curriculum" class="px-8 py-4 rounded-xl bg-brand-600 text-white font-bold text-lg hover:bg-brand-700 transform hover:-translate-y-1 transition-all shadow-lg hover:shadow-brand-500/50">
+                    탐험 시작하기 <i class="fas fa-arrow-right ml-2"></i>
+                </a>
+                <a href="#word-of-day" class="px-8 py-4 rounded-xl bg-white text-slate-700 font-bold text-lg hover:bg-slate-50 border border-slate-200 transform hover:-translate-y-1 transition-all shadow-md">
+                    오늘의 단어
+                </a>
+            </div>
+        </div>
+        
+        <!-- 장식용 배경 도형 -->
+        <div class="absolute top-1/4 left-10 w-72 h-72 bg-brand-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+        <div class="absolute top-1/3 right-10 w-72 h-72 bg-indigo-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+    </section>
+
+    <section id="curriculum" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">역사의 흐름 속에서 배우는 영어</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">카드를 마우스로 올려(터치하여) 역사적 사건과 우리가 배울 영어 핵심 표현을 확인하세요.</p>
+            </div>
+
+            <!-- 카드 그리드 컨테이너 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <div class="group h-96 perspective-1000 cursor-pointer">
+                    <div class="relative h-full w-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180">
+                        <!-- Front (History) -->
+                        <div class="absolute inset-0 backface-hidden bg-slate-50 border border-slate-200 shadow-xl rounded-2xl p-6 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute -right-4 -top-4 text-slate-100 text-9xl z-0">
+                                <i class="fas fa-flag-usa"></i>
+                            </div>
+                            <div class="relative z-10">
+                                <span class="text-brand-600 font-bold text-sm tracking-wider uppercase">Chapter 1</span>
+                                <h3 class="text-2xl font-bold text-slate-800 mt-2">미국 독립 혁명</h3>
+                                <p class="text-slate-500 font-poppins text-sm">American Revolution</p>
+                            </div>
+                            <div class="relative z-10 flex justify-between items-end">
+                                <p class="text-slate-600 text-sm leading-relaxed">자유와 권리를 향한 외침, 독립선언서의 역사적 배경을 알아봅니다.</p>
+                                <div class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center text-brand-500 animate-bounce">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Back (English) -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-brand-600 to-indigo-700 shadow-xl rounded-2xl p-6 flex flex-col justify-center text-white">
+                            <h4 class="text-xl font-bold mb-4 border-b border-white/30 pb-2"><i class="fas fa-book-open mr-2"></i>Learning Focus</h4>
+                            <ul class="space-y-3 text-sm md:text-base">
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle mt-1 text-brand-200"></i><span><strong>Reading:</strong> Declaration of Independence 일부 발췌독</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle mt-1 text-brand-200"></i><span><strong>Vocab:</strong> liberty, equality, unalienable rights</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle mt-1 text-brand-200"></i><span><strong>Grammar:</strong> 당위성을 나타내는 조동사 (should/must)</span></li>
+                            </ul>
+                            <button class="mt-8 w-full py-2 bg-white/20 hover:bg-white/30 rounded-lg backdrop-blur-sm transition-colors font-semibold text-sm">
+                                학습 자료 보기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group h-96 perspective-1000 cursor-pointer">
+                    <div class="relative h-full w-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180">
+                        <!-- Front -->
+                        <div class="absolute inset-0 backface-hidden bg-slate-50 border border-slate-200 shadow-xl rounded-2xl p-6 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute -right-4 -top-4 text-slate-100 text-9xl z-0">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <div class="relative z-10">
+                                <span class="text-amber-600 font-bold text-sm tracking-wider uppercase">Chapter 2</span>
+                                <h3 class="text-2xl font-bold text-slate-800 mt-2">산업 혁명</h3>
+                                <p class="text-slate-500 font-poppins text-sm">Industrial Revolution</p>
+                            </div>
+                            <div class="relative z-10 flex justify-between items-end">
+                                <p class="text-slate-600 text-sm leading-relaxed">기계의 등장으로 변화된 인류의 삶과 노동의 의미를 고찰합니다.</p>
+                                <div class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center text-amber-500 animate-bounce">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Back -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-amber-600 to-orange-600 shadow-xl rounded-2xl p-6 flex flex-col justify-center text-white">
+                            <h4 class="text-xl font-bold mb-4 border-b border-white/30 pb-2"><i class="fas fa-book-open mr-2"></i>Learning Focus</h4>
+                            <ul class="space-y-3 text-sm md:text-base">
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle mt-1 text-amber-200"></i><span><strong>Reading:</strong> 아동 노동 관련 신문 기사 분석</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle mt-1 text-amber-200"></i><span><strong>Vocab:</strong> mass production, urbanization, working conditions</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle mt-1 text-amber-200"></i><span><strong>Grammar:</strong> 원인과 결과를 나타내는 접속사 (Because of, Due to)</span></li>
+                            </ul>
+                            <button class="mt-8 w-full py-2 bg-white/20 hover:bg-white/30 rounded-lg backdrop-blur-sm transition-colors font-semibold text-sm">
+                                학습 자료 보기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group h-96 perspective-1000 cursor-pointer">
+                    <div class="relative h-full w-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180">
+                        <!-- Front -->
+                        <div class="absolute inset-0 backface-hidden bg-slate-50 border border-slate-200 shadow-xl rounded-2xl p-6 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute -right-4 -top-4 text-slate-100 text-9xl z-0">
+                                <i class="fas fa-globe-americas"></i>
+                            </div>
+                            <div class="relative z-10">
+                                <span class="text-emerald-600 font-bold text-sm tracking-wider uppercase">Chapter 3</span>
+                                <h3 class="text-2xl font-bold text-slate-800 mt-2">제2차 세계 대전</h3>
+                                <p class="text-slate-500 font-poppins text-sm">World War II</p>
+                            </div>
+                            <div class="relative z-10 flex justify-between items-end">
+                                <p class="text-slate-600 text-sm leading-relaxed">전쟁의 비극 속에서 피어난 평화에 대한 갈망과 역사적 연설문.</p>
+                                <div class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center text-emerald-500 animate-bounce">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Back -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-emerald-600 to-teal-700 shadow-xl rounded-2xl p-6 flex flex-col justify-center text-white">
+                            <h4 class="text-xl font-bold mb-4 border-b border-white/30 pb-2"><i class="fas fa-book-open mr-2"></i>Learning Focus</h4>
+                            <ul class="space-y-3 text-sm md:text-base">
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle mt-1 text-emerald-200"></i><span><strong>Listening:</strong> 윈스턴 처칠의 대국민 연설 청취</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle mt-1 text-emerald-200"></i><span><strong>Vocab:</strong> sacrifice, surrender, alliance, courage</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle mt-1 text-emerald-200"></i><span><strong>Speaking:</strong> 평화의 중요성에 대한 나의 의견 발표</span></li>
+                            </ul>
+                            <button class="mt-8 w-full py-2 bg-white/20 hover:bg-white/30 rounded-lg backdrop-blur-sm transition-colors font-semibold text-sm">
+                                학습 자료 보기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group h-96 perspective-1000 cursor-pointer">
+                    <div class="relative h-full w-full transition-transform duration-700 transform-style-3d group-hover:rotate-y-180">
+                        <!-- Front -->
+                        <div class="absolute inset-0 backface-hidden bg-slate-50 border border-slate-200 shadow-xl rounded-2xl p-6 flex flex-col justify-between overflow-hidden">
+                            <div class="absolute -right-4 -top-4 text-slate-100 text-9xl z-0">
+                                <i class="fas fa-hands-helping"></i>
+                            </div>
+                            <div class="relative z-10">
+                                <span class="text-purple-600 font-bold text-sm tracking-wider uppercase">Chapter 4</span>
+                                <h3 class="text-2xl font-bold text-slate-800 mt-2">미국 민권 운동</h3>
+                                <p class="text-slate-500 font-poppins text-sm">Civil Rights Movement</p>
+                            </div>
+                            <div class="relative z-10 flex justify-between items-end">
+                                <p class="text-slate-600 text-sm leading-relaxed">마틴 루터 킹 목사의 삶과 인종 차별 철폐를 위한 위대한 여정.</p>
+                                <div class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center text-purple-500 animate-bounce">
+                                    <i class="fas fa-sync-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Back -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-purple-600 to-indigo-800 shadow-xl rounded-2xl p-6 flex flex-col justify-center text-white">
+                            <h4 class="text-xl font-bold mb-4 border-b border-white/30 pb-2"><i class="fas fa-book-open mr-2"></i>Learning Focus</h4>
+                            <ul class="space-y-3 text-sm md:text-base">
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle mt-1 text-purple-200"></i><span><strong>Reading:</strong> "I Have a Dream" 연설문 분석</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle mt-1 text-purple-200"></i><span><strong>Vocab:</strong> segregation, discrimination, overcome</span></li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check-circle mt-1 text-purple-200"></i><span><strong>Writing:</strong> 내가 꿈꾸는 평등한 세상 에세이 쓰기</span></li>
+                            </ul>
+                            <button class="mt-8 w-full py-2 bg-white/20 hover:bg-white/30 rounded-lg backdrop-blur-sm transition-colors font-semibold text-sm">
+                                학습 자료 보기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="word-of-day" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+        <!-- 배경 효과 -->
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 font-poppins">Word of the Day</h2>
+                <p class="text-slate-400">오늘의 역사 속 영어 단어를 확인해볼까요?</p>
+            </div>
+
+            <div class="bg-slate-800 rounded-3xl p-8 md:p-12 shadow-2xl border border-slate-700 text-center relative overflow-hidden group">
+                <div id="word-content" class="transition-all duration-500">
+                    <h3 class="text-5xl md:text-6xl font-black text-brand-400 mb-6 font-poppins tracking-wider">Revolution</h3>
+                    
+                    <div class="space-y-4 mb-8">
+                        <p class="text-xl md:text-2xl font-medium text-slate-200">[혁명, 큰 변화]</p>
+                        <p class="text-slate-400 italic font-poppins">"The Industrial <span class="text-brand-400 font-bold">Revolution</span> changed the world forever."</p>
+                    </div>
+
+                    <div class="flex justify-center gap-4 hidden" id="quiz-options">
+                        <button class="px-6 py-3 bg-slate-700 hover:bg-brand-600 rounded-xl font-bold transition-colors" onclick="checkAnswer(false)">점진적인 발전</button>
+                        <button class="px-6 py-3 bg-slate-700 hover:bg-brand-600 rounded-xl font-bold transition-colors" onclick="checkAnswer(true)">급격한 사회적 변화</button>
+                    </div>
+
+                    <button id="start-quiz-btn" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 font-bold transition-colors">
+                        <i class="fas fa-question-circle"></i> 단어 퀴즈 풀기
+                    </button>
+                </div>
+                
+                <div id="quiz-result" class="absolute inset-0 bg-brand-600 flex-col items-center justify-center hidden opacity-0 transition-opacity duration-500">
+                    <i class="fas fa-check-circle text-6xl text-white mb-4"></i>
+                    <h3 class="text-3xl font-bold text-white mb-2">Excellent!</h3>
+                    <p class="text-brand-100 mb-6">정확히 이해하셨네요!</p>
+                    <button onclick="resetQuiz()" class="px-6 py-2 bg-white text-brand-600 rounded-lg font-bold hover:bg-brand-50 transition-colors">
+                        다시 보기
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white border-t border-slate-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2 text-slate-800">
+                <i class="fas fa-chalkboard-teacher text-2xl text-brand-600"></i>
+                <span class="font-bold text-lg">고등학교 2학년 영어실</span>
+            </div>
+            <p class="text-slate-500 text-sm">
+                &copy; 2026 High School English Department. All rights reserved. <br class="md:hidden">
+                Designed for Interactive Learning.
+            </p>
+            <div class="flex space-x-4">
+                <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-brand-100 hover:text-brand-600 transition-colors">
+                    <i class="fab fa-youtube"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-600 hover:bg-brand-100 hover:text-brand-600 transition-colors">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. 네비게이션 바 스크롤 효과
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            const title = document.getElementById('nav-title');
+            if (window.scrollY > 20) {
+                nav.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm');
+                title.classList.remove('text-slate-800');
+                title.classList.add('text-brand-600');
+            } else {
+                nav.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm');
+                title.classList.add('text-slate-800');
+                title.classList.remove('text-brand-600');
+            }
+        });
+
+        // 2. 타이핑 효과 애니메이션
+        const textArray = [
+            "단순한 암기가 아닌, 역사를 통해 영어를 배웁니다.",
+            "과거의 발자취에서 미래의 언어를 배웁니다.",
+            "고2 학생들을 위한 특별한 융합 수업에 오신 것을 환영합니다!"
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingSpeed = 50;
+        const deletingSpeed = 30;
+        const delayBetweenTexts = 2000;
+        const typingElement = document.getElementById('typing-text');
+
+        function type() {
+            const currentText = textArray[textIndex];
+            
+            if (isDeleting) {
+                typingElement.innerHTML = currentText.substring(0, charIndex - 1) + '<span class="animate-pulse">|</span>';
+                charIndex--;
+            } else {
+                typingElement.innerHTML = currentText.substring(0, charIndex + 1) + '<span class="animate-pulse">|</span>';
+                charIndex++;
+            }
+
+            let typeTimeout = isDeleting ? deletingSpeed : typingSpeed;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                typeTimeout = delayBetweenTexts;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % textArray.length;
+                typeTimeout = 500;
+            }
+
+            setTimeout(type, typeTimeout);
+        }
+
+        // 초기화 시 타이핑 시작
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(type, 1000);
+        });
+
+        // 3. 오늘의 단어 퀴즈 로직
+        const startBtn = document.getElementById('start-quiz-btn');
+        const quizOptions = document.getElementById('quiz-options');
+        const wordContent = document.getElementById('word-content');
+        const quizResult = document.getElementById('quiz-result');
+
+        startBtn.addEventListener('click', () => {
+            startBtn.classList.add('hidden');
+            quizOptions.classList.remove('hidden');
+            quizOptions.classList.add('flex');
+        });
+
+        function checkAnswer(isCorrect) {
+            if (isCorrect) {
+                // 정답 처리 애니메이션
+                quizResult.classList.remove('hidden');
+                // 약간의 지연 후 opacity 변경으로 트랜지션 적용
+                setTimeout(() => {
+                    quizResult.classList.remove('opacity-0');
+                    quizResult.classList.add('opacity-100', 'flex');
+                }, 50);
+            } else {
+                // 오답 처리 (간단한 흔들림 효과)
+                const optionsContainer = document.getElementById('quiz-options');
+                optionsContainer.classList.add('animate-pulse', 'text-red-400');
+                setTimeout(() => {
+                    optionsContainer.classList.remove('animate-pulse', 'text-red-400');
+                }, 500);
+            }
+        }
+
+        function resetQuiz() {
+            quizResult.classList.remove('opacity-100');
+            quizResult.classList.add('opacity-0');
+            
+            setTimeout(() => {
+                quizResult.classList.add('hidden');
+                quizResult.classList.remove('flex');
+                quizOptions.classList.add('hidden');
+                quizOptions.classList.remove('flex');
+                startBtn.classList.remove('hidden');
+            }, 500);
+        }
+    </script>
+</body>
+</html>
